@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Free Screening Session - SpeakFlow Global{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-3">Free Screening Session</h1>
+                <p class="lead">Take the first step towards confident English communication</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Screening Session Info -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="fw-bold mb-4">What is a Screening Session?</h2>
+                <p class="lead text-muted mb-4">
+                    A free screening session is your first step towards mastering English. During this session, 
+                    our expert trainers will:
+                </p>
+                <div class="row g-4 text-start">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5 class="fw-bold">Assess Your Level</h5>
+                                <p class="text-muted mb-0">Understand your current English proficiency</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5 class="fw-bold">Identify Goals</h5>
+                                <p class="text-muted mb-0">Clarify your learning objectives and aspirations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5 class="fw-bold">Recommend Course</h5>
+                                <p class="text-muted mb-0">Suggest the best course for your needs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5 class="fw-bold">Answer Questions</h5>
+                                <p class="text-muted mb-0">Address any concerns or queries you may have</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Screening Session Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bold mb-4 text-center">Book Your Free Screening Session</h2>
+                        <p class="text-muted text-center mb-4">
+                            Fill out the form below and we'll get back to you soon to schedule your session.
+                        </p>
+                        
+                        <form method="POST" action="{% url 'leads:screening_session' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label for="name" class="form-label fw-semibold">
+                                        Full Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="name" name="name" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label fw-semibold">
+                                        Phone / WhatsApp <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="tel" class="form-control form-control-lg" id="phone" name="phone" required>
+                                    <small class="text-muted">We'll use this number to contact you</small>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label fw-semibold">
+                                        Email Address <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                                </div>
+                                
+                                <div class="col-md-12">
+                                    <label for="preferred_course" class="form-label fw-semibold">
+                                        Preferred Course (Optional)
+                                    </label>
+                                    <select class="form-select form-select-lg" id="preferred_course" name="preferred_course">
+                                        <option value="">Select a course (if you have a preference)</option>
+                                        {% for course in courses %}
+                                        <option value="{{ course.id }}">{{ course.name }} - {{ course.get_level_display }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-12">
+                                    <label for="learning_goal" class="form-label fw-semibold">
+                                        Learning Goal <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select form-select-lg" id="learning_goal" name="learning_goal" required>
+                                        <option value="">Select your primary learning goal</option>
+                                        {% for value, label in learning_goals %}
+                                        <option value="{{ value }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-12" id="learning_goal_other_container" style="display: none;">
+                                    <label for="learning_goal_other" class="form-label fw-semibold">
+                                        Please specify your learning goal
+                                    </label>
+                                    <textarea class="form-control form-control-lg" id="learning_goal_other" name="learning_goal_other" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="col-md-12 mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="bi bi-calendar-check me-2"></i>Submit Request
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h3 class="fw-bold mb-4">Have Questions?</h3>
+                <p class="text-muted mb-4">Feel free to reach out to us directly</p>
+                <div class="d-flex justify-content-center gap-4 flex-wrap">
+                    <div>
+                        <i class="bi bi-telephone-fill text-primary me-2"></i>
+                        <a href="tel:8921329310" class="text-decoration-none">8921329310</a>
+                    </div>
+                    <div>
+                        <i class="bi bi-whatsapp text-success me-2"></i>
+                        <a href="https://wa.me/918921329310" target="_blank" class="text-decoration-none">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Show/hide learning_goal_other field based on selection
+    document.getElementById('learning_goal').addEventListener('change', function() {
+        const otherContainer = document.getElementById('learning_goal_other_container');
+        if (this.value === 'other') {
+            otherContainer.style.display = 'block';
+            document.getElementById('learning_goal_other').required = true;
+        } else {
+            otherContainer.style.display = 'none';
+            document.getElementById('learning_goal_other').required = false;
+        }
+    });
+    
+    // Pre-select course if provided in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseId = urlParams.get('course');
+    if (courseId) {
+        document.getElementById('preferred_course').value = courseId;
+    }
+</script>
+{% endblock %}
+
